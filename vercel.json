@@ -1,4 +1,3 @@
-a finished answer:
 
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
@@ -6,10 +5,15 @@ a finished answer:
     "app": {
       "root": ".",
       "framework": "nextjs"
-    },
+    }
+  },
+  "daemons": {
     "worker": {
-      "root": "worker",
-      "runtime": "python"
+      "root": "worker/",
+      "entrypoint": "Dockerfile",
+      "instances": {
+        "iad1": 1
+      }
     }
   },
   "rewrites": [
